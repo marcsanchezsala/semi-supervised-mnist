@@ -25,7 +25,7 @@ semi-supervised-mnist/
 
 All experiments match the paper's architecture and optimization schedule:
 
-- **Network (`DropNN`)**: $784 \to 500 \to 10$ single hidden layer MLP with ReLU activations, 50% dropout on the hidden layer (with $\times 0.5$ weight scaling), and independent sigmoid outputs trained with summed binary cross-entropy (BCE).
+- **Network (`DropNN`)**: $784 \to 5000 \to 10$ single hidden layer MLP with ReLU activations, 50% dropout on the hidden layer (with $\times 0.5$ weight scaling), and independent sigmoid outputs trained with summed binary cross-entropy (BCE).
 - **Optimizer**: Manual SGD with exponentially decaying learning rate ($\epsilon_0 = 1.5$, decay $0.998$ per epoch) and linearly annealed momentum ($p_0 = 0.5 \to p_f = 0.99$ over 500 epochs).
 - **Pseudo-label schedule**: Unlabeled loss weight $\alpha(t) = 0$ for $t < 100$, linear ramp to $\alpha_f = 3.0$ between $t = 100$ and $t = 600$, and $\alpha_f = 3.0$ until epoch 1000.
 - **Batching and speed**: Each step pairs 32 labeled samples (sampled with replacement) with 256 unlabeled samples. The inner training steps in `common/pl.py` are compiled with `torch.compile` and explicit `torch.autograd.grad` updates to avoid Python overhead over 1000 epochs (~105s per 1000-epoch run on an A100).
